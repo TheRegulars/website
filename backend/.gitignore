@@ -1,2 +1,3 @@
 backend
 rcon_parser.go
+__pycache__/
