@@ -24,7 +24,10 @@ var htmlMinifyOpts = {
 const excludePattern = /node_modules\/(?!(@?lit|workbox))/i;
 const babelLoader = {
     loader: 'babel-loader',
-    options: {presets: [['@babel/preset-env', {useBuiltIns: "usage", corejs: 3}]]}
+    options: {
+        presets: ['@babel/preset-env'],
+        plugins: [['babel-plugin-polyfill-corejs3', {method: 'usage-global', version: 3}]]
+    }
 };
 
 module.exports = {

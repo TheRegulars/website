@@ -1,0 +1,88 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "oxc", "jsdoc"],
+    "env": {
+        "browser": true,
+        "es2018": true
+    },
+    "options": {
+        "typeAware": true
+    },
+    "categories": {
+        "correctness": "error"
+    },
+    "rules": {
+        "typescript/adjacent-overload-signatures": "error",
+        "typescript/array-type": ["error", {"default": "array-simple"}],
+        "typescript/ban-ts-comment": "error",
+        "typescript/consistent-type-assertions": "error",
+        "typescript/consistent-type-definitions": "error",
+        "typescript/dot-notation": "error",
+        "typescript/explicit-member-accessibility": ["error", {
+            "accessibility": "explicit",
+            "overrides": {"constructors": "no-public"}
+        }],
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-floating-promises": "warn",
+        "typescript/no-misused-promises": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unnecessary-type-assertion": "error",
+        "typescript/no-unnecessary-type-constraint": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-enum-comparison": "error",
+        "typescript/no-unsafe-function-type": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error",
+        "typescript/only-throw-error": "error",
+        "typescript/prefer-for-of": "error",
+        "typescript/prefer-function-type": "error",
+        "typescript/prefer-promise-reject-errors": "error",
+        "typescript/require-await": "error",
+        "typescript/restrict-plus-operands": "error",
+        "typescript/triple-slash-reference": ["error", {
+            "path": "always",
+            "types": "prefer-import",
+            "lib": "always"
+        }],
+        "typescript/unified-signatures": "error",
+        "curly": "error",
+        "eqeqeq": ["error", "smart"],
+        "guard-for-in": "error",
+        "id-denylist": [
+            "error",
+            "any", "Number", "number", "String", "string",
+            "Boolean", "boolean", "Undefined", "undefined"
+        ],
+        "no-array-constructor": "error",
+        "no-bitwise": "error",
+        "no-console": "warn",
+        "no-empty": "error",
+        "no-empty-function": "error",
+        "no-new-wrappers": "error",
+        "no-shadow": ["error", {"hoist": "all"}],
+        "no-unused-vars": ["warn", {
+            "vars": "local", "varsIgnorePattern": "^_", "args": "all", "argsIgnorePattern": "^_"
+        }],
+        "no-var": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error",
+        "radix": "error"
+    },
+    "overrides": [
+        {
+            // Plain JavaScript has no types to check
+            "files": ["**/*.js"],
+            "rules": {
+                "typescript/no-unsafe-argument": "off",
+                "typescript/no-unsafe-assignment": "off",
+                "typescript/no-unsafe-call": "off",
+                "typescript/no-unsafe-member-access": "off",
+                "typescript/no-unsafe-return": "off",
+                "typescript/prefer-promise-reject-errors": "off"
+            }
+        }
+    ]
+}
