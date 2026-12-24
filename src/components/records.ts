@@ -189,7 +189,10 @@ export class RecordsComponent extends LitElement {
         const oldValue = this.dataUrl;
         this._dataUrl = value;
         if (value !== oldValue) {
-            this.loadData();
+            // Before the element is connected, connectedCallback loads the data
+            if (this.isConnected) {
+                this.loadData();
+            }
             this.requestUpdate("dataUrl", oldValue);
         }
     }
@@ -240,6 +243,11 @@ export class RecordsComponent extends LitElement {
         window.addEventListener("hashchange", this.hashChangeHandler);
         if ("serviceWorker" in navigator) {
             navigator.serviceWorker.addEventListener("message", this._broadcastUpdateHandler);
+        }
+        // Load only after the listener is added: the service worker answers from
+        // its cache and may broadcast an update right after that
+        if (this.dataUrl) {
+            this.loadData();
         }
     }
 
