@@ -168,7 +168,7 @@ export class StatusComponent extends LitElement {
             position: relative;
         }
         td.col-player:before, td.col-score:before {
-            content: '&nbsp;';
+            content: '\\00a0';
             visibility: hidden;
         }
 

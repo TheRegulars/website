@@ -68,7 +68,7 @@ export class RecordsComponent extends LitElement {
             table {
                 font-family: Xolonium, sans-serif;
                 text-align: left;
-                margin-top: 1.2rem 0;
+                margin: 1.2rem 0;
                 border-collapse: collapse;
                 table-layout: fixed;
                 width: 100%;
@@ -143,7 +143,7 @@ export class RecordsComponent extends LitElement {
                 }
             }
             @media (hover: none) {
-                .pagination button:ative {
+                .pagination button:active {
                     background-color: #00efb2;
                     box-shadow: 0 0 0 0.2rem rgba(55, 90, 127, 0.25);
                     outline: 0;

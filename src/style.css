@@ -332,11 +332,11 @@ p.error-404-descr {
 
 @keyframes loading-rotation {
     from {transform: rotate(0deg);}
-    to {transform: rotate(359deg);}
+    to {transform: rotate(360deg);}
 }
 
 @keyframes loading-counter-rotation {
-    from {transform: rotate(359deg);}
+    from {transform: rotate(360deg);}
     to {transform: rotate(0deg);}
 }
 
