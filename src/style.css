@@ -27,6 +27,7 @@ header {
 
 #logo {
     max-width: 85%;
+    height: auto;
     max-height: 190px;
     display: block;
     margin: 0 auto;
@@ -169,6 +170,7 @@ ul.demo-list {
 .grafana-iframe {
     width: 800px;
     height: 320px;
+    border: 0;
 }
 
 .fa-ghost::before {
