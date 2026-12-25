@@ -1,6 +1,6 @@
 module github.com/TheRegulars/website/backend
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/swaggest/jsonschema-go v0.3.78

@@ -16,7 +16,7 @@ backend: ${FILES}
 	go build -o backend ./cmd/
 
 test: ${FILES}
-	go test ./pkg/rcon/
+	go test ./pkg/rcon/ ./cmd/
 
 fuzz-memstats: ${FILES}
 	go test -fuzz=FuzzParseMemstats ./pkg/rcon/
