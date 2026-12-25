@@ -3,8 +3,9 @@
 RE2GO ?= re2go
 GO_FILES = $(wildcard cmd/*.go pkg/**/*.go)
 RE_FILES = $(wildcard pkg/**/*.re)
+EMBEDDED_FILES = cmd/config_schema.json cmd/docs.html
 GENERATED_RE_FILES = $(RE_FILES:%.re=%.go)
-FILES = ${GO_FILES} ${RE_FILES} ${GENERATED_RE_FILES} go.mod go.sum
+FILES = ${GO_FILES} ${RE_FILES} ${GENERATED_RE_FILES} ${EMBEDDED_FILES} go.mod go.sum
 
 default: backend
 

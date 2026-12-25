@@ -41,6 +41,10 @@ type ServerAll struct {
 	Scores *rcon.ServerScores `json:"scores"`
 }
 
+type ServerList struct {
+	Servers []string `json:"servers"`
+}
+
 //go:embed config_schema.json
 var configSchema string
 
@@ -156,9 +160,7 @@ func servers(w http.ResponseWriter, r *http.Request) {
 		names = append(names, k)
 	}
 	sort.Strings(names)
-	data, err := json.Marshal(struct {
-		Servers []string `json:"servers"`
-	}{names})
+	data, err := json.Marshal(ServerList{names})
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -413,14 +415,13 @@ func getConfig() *Config {
 
 func webService() http.Handler {
 	mux := http.NewServeMux()
+	routes := apiRoutes()
+	for _, r := range routes {
+		mux.HandleFunc("GET "+r.path, r.handler)
+	}
+	registerDocs(mux, routes)
+	// monitoring endpoints, not in the docs
 	mux.HandleFunc("GET /healthz", healthz)
-	mux.HandleFunc("GET /records", records)
-	mux.HandleFunc("GET /servers", servers)
-	mux.HandleFunc("GET /maps", maps)
-	mux.HandleFunc("GET /servers/{server}", serverAll)
-	mux.HandleFunc("GET /servers/{server}/status", server)
-	mux.HandleFunc("GET /servers/{server}/info", info)
-	mux.HandleFunc("GET /servers/{server}/scores", scores)
 	mux.HandleFunc("GET /exporters", exporters)
 	mux.HandleFunc("GET /metrics", metrics)
 	return mux
