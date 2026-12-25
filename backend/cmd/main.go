@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/md5"
 	_ "embed"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"flag"
@@ -121,6 +122,9 @@ func generateEtag(data []byte) string {
 	return fmt.Sprintf("\"%x\"", md5.Sum(data))
 }
 
+// Player names can have invalid UTF-8, which is an error by default.
+var allowInvalidUTF8 = jsontext.AllowInvalidUTF8(true)
+
 func records(w http.ResponseWriter, r *http.Request) {
 	conf := getConfig()
 	mapsSet := mapsState.GetMapsSet()
@@ -144,7 +148,7 @@ func records(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// the ETag is a hash of the data, so the order of the maps must not change
-	data, err := json.Marshal(recs, json.Deterministic(true))
+	data, err := json.Marshal(recs, json.Deterministic(true), allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -162,7 +166,7 @@ func ctfRecords(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Can't load records", http.StatusInternalServerError)
 		return
 	}
-	data, err := json.Marshal(rankings, json.Deterministic(true))
+	data, err := json.Marshal(rankings, json.Deterministic(true), allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -205,7 +209,7 @@ func server(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Can't load data from server", http.StatusInternalServerError)
 		return
 	}
-	data, err := json.Marshal(status)
+	data, err := json.Marshal(status, allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -233,7 +237,7 @@ func info(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Can't load data from server", http.StatusInternalServerError)
 		return
 	}
-	data, err := json.Marshal(serverInfo)
+	data, err := json.Marshal(serverInfo, allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -261,7 +265,7 @@ func scores(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Can't load data from server", http.StatusInternalServerError)
 		return
 	}
-	data, err := json.Marshal(serverScores)
+	data, err := json.Marshal(serverScores, allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -313,7 +317,7 @@ func serverAll(w http.ResponseWriter, r *http.Request) {
 		ServerStatus: status,
 		Info:         serverInfo,
 		Scores:       serverScores,
-	})
+	}, allowInvalidUTF8)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
