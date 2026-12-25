@@ -59,6 +59,7 @@ var config atomic.Pointer[Config]
 
 var (
 	mapsState         *MapsState
+	rankingsState     = &RankingsState{read: readRankings}
 	exportersTemplate = template.Must(template.New("exporters").Parse(`
 <html>
   <head>
@@ -144,6 +145,24 @@ func records(w http.ResponseWriter, r *http.Request) {
 
 	// the ETag is a hash of the data, so the order of the maps must not change
 	data, err := json.Marshal(recs, json.Deterministic(true))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Etag", generateEtag(data))
+	w.Write(data)
+}
+
+func ctfRecords(w http.ResponseWriter, r *http.Request) {
+	conf := getConfig()
+	rankings, err := rankingsState.Top(conf.GameDB, mapsState.FindMaps(conf.GameDIR))
+	if err != nil {
+		log.Printf("Can't load rankings: %v", err)
+		http.Error(w, "Can't load records", http.StatusInternalServerError)
+		return
+	}
+	data, err := json.Marshal(rankings, json.Deterministic(true))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

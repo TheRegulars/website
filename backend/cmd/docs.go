@@ -28,6 +28,7 @@ type route struct {
 	response    any   // value of the type returned as JSON
 	headers     any   // struct with `header` tags
 	errorCodes  []int // errors are plain text
+	deprecated  bool
 }
 
 type serverParams struct {
@@ -72,11 +73,21 @@ func apiRoutes() []route {
 			response: []string{}, headers: etagHeaders{}, errorCodes: []int{500},
 		},
 		{
-			path: "/records", handler: records, tag: "maps",
+			path: "/records", handler: records, tag: "maps", deprecated: true,
 			summary: "Fastest flag captures by map name",
-			description: "`val` is the capture time in seconds. " +
+			description: "Use `/records/ctf` instead. " +
+				"`val` is the capture time in seconds. " +
 				"Player names can contain Xonotic color codes, such as `^1` or `^xF80`.",
 			response: Records{}, headers: etagHeaders{}, errorCodes: []int{500},
+		},
+		{
+			path: "/records/ctf", handler: ctfRecords, tag: "maps",
+			summary: "Top 20 flag capture times by map name",
+			description: "Merged from all servers, a player is listed once per map. " +
+				"Each map has 1 to 20 times, the fastest is first. Maps without times are left out. " +
+				"`val` is the capture time in seconds, rounded to hundredths. " +
+				"Player names can contain Xonotic color codes, such as `^1` or `^xF80`.",
+			response: Rankings{}, headers: etagHeaders{}, errorCodes: []int{500},
 		},
 	}
 }
@@ -104,6 +115,9 @@ func buildSpec(routes []route) ([]byte, error) {
 		op.SetSummary(r.summary)
 		if r.description != "" {
 			op.SetDescription(r.description)
+		}
+		if r.deprecated {
+			op.SetIsDeprecated(true)
 		}
 		if r.params != nil {
 			op.AddReqStructure(r.params)

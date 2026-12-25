@@ -18,6 +18,7 @@ import (
 var apiPaths = []string{
 	"/maps",
 	"/records",
+	"/records/ctf",
 	"/servers",
 	"/servers/{server}",
 	"/servers/{server}/info",
@@ -71,6 +72,12 @@ func TestSpecPaths(t *testing.T) {
 	paths := slices.Sorted(gomaps.Keys(loadSpec(t)["paths"].(object)))
 	if !slices.Equal(paths, apiPaths) {
 		t.Errorf("got %q, want %q", paths, apiPaths)
+	}
+	for path, item := range loadSpec(t)["paths"].(object) {
+		deprecated, _ := item.(object)["get"].(object)["deprecated"].(bool)
+		if want := path == "/records"; deprecated != want {
+			t.Errorf("%s: deprecated is %v", path, deprecated)
+		}
 	}
 	mux := webService().(*http.ServeMux)
 	for _, path := range slices.Concat(apiPaths, undocumentedPaths) {
@@ -182,10 +189,15 @@ func TestSpecMatchesHandlers(t *testing.T) {
 		{"/servers", `{"servers":["test"]}`, `{"servers":[1]}`, false},
 		{"/maps", `["dance"]`, `[1]`, true},
 		{"/records", `{"dance":{"name":"^1player","val":10}}`, `{"dance":{"name":"^1player"}}`, true},
+		{"/records/ctf", `{"dance":[{"name":"^2renamed","val":10},{"name":"second","val":10.05}]}`,
+			`{"dance":[{"name":"^1player"}]}`, true},
 	} {
 		w := get(t, tc.path)
 		if w.Code != http.StatusOK || w.Body.String() != tc.body {
 			t.Errorf("%s: got %d %s", tc.path, w.Code, w.Body)
+		}
+		if strings.Contains(w.Body.String(), "secret") {
+			t.Errorf("%s: the response has player IDs", tc.path)
 		}
 		if got := w.Header().Get("ETag"); etag.MatchString(got) != tc.etag {
 			t.Errorf("%s: got ETag %q", tc.path, got)

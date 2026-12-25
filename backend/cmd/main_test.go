@@ -11,26 +11,37 @@ import (
 	"github.com/TheRegulars/website/backend/pkg/rcon"
 )
 
-// useTestData makes the handlers serve the given maps, each with a record.
-func useTestData(t *testing.T, mapNames ...string) {
+func writePk3(t *testing.T, path string, mapNames ...string) {
 	t.Helper()
-	dir := t.TempDir()
-	file, err := os.Create(filepath.Join(dir, "maps.pk3"))
+	file, err := os.Create(path)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer file.Close()
 	pk3 := zip.NewWriter(file)
-	var records strings.Builder
-	records.WriteString("8192\n")
-	for i, name := range mapNames {
+	for _, name := range mapNames {
 		if _, err := pk3.Create("maps/" + name + ".bsp"); err != nil {
 			t.Fatal(err)
 		}
-		fmt.Fprintf(&records, "\\%s/captimerecord/time\\%d\\%[1]s/captimerecord/netname\\%%5e1player\n", name, 10+i)
 	}
 	if err := pk3.Close(); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// useTestData makes the handlers serve the given maps, each with a record and two ranked players.
+func useTestData(t *testing.T, mapNames ...string) {
+	t.Helper()
+	dir := t.TempDir()
+	writePk3(t, filepath.Join(dir, "maps.pk3"), mapNames...)
+	var records strings.Builder
+	records.WriteString("8192\n\\/uid2name/secret/+1=\\%5e2renamed\\/uid2name/secret/+2=\\second\n")
+	for i, name := range mapNames {
+		fmt.Fprintf(&records, "\\%s/captimerecord/time\\%d\\%[1]s/captimerecord/netname\\%%5e1player\n", name, 10+i)
+		for place := 1; place <= 2; place++ {
+			fmt.Fprintf(&records, "\\%s/ctf100record/time%d\\%d\\%[1]s/ctf100record/crypto_idfp%[2]d\\secret%%2F%%2B%[2]d%%3D\n",
+				name, place, (10+i)*100+(place-1)*5)
+		}
 	}
 	db := filepath.Join(dir, "server.db")
 	if err := os.WriteFile(db, []byte(records.String()), 0o644); err != nil {
@@ -56,7 +67,7 @@ func TestEtagIsStable(t *testing.T) {
 		names = append(names, fmt.Sprintf("map%d", i))
 	}
 	useTestData(t, names...)
-	for _, path := range []string{"/maps", "/records"} {
+	for _, path := range []string{"/maps", "/records", "/records/ctf"} {
 		first := get(t, path)
 		if got := strings.Count(first.Body.String(), "map"); got != len(names) {
 			t.Errorf("%s: got %d maps", path, got)

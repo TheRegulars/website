@@ -26,9 +26,14 @@ type PK3Info struct {
 var bspRe *regexp.Regexp = regexp.MustCompile(`(?i)^maps/([^/\\]+)\.bsp$`)
 
 func (s *MapsState) GetMapsSet() map[string]struct{} {
+	return s.FindMaps(s.gameDirs())
+}
+
+// FindMaps returns the names of the maps in the given directories.
+func (s *MapsState) FindMaps(gameDirs []string) map[string]struct{} {
 	pk3sFound := make(map[string]bool)
 	mapsFound := make(map[string]struct{})
-	for _, dir := range s.gameDirs() {
+	for _, dir := range gameDirs {
 		files, err := os.ReadDir(dir)
 		if err != nil {
 			log.Printf("Error reading dir: %v", err)
