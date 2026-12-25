@@ -102,11 +102,11 @@ export class MapshotComponent extends LitElement {
         let missingImg = new Image();
         let pngPromise: Promise<HTMLImageElement> = new Promise((resolve, reject) => {
             pngImg.onload = (() => resolve(pngImg));
-            pngImg.onerror = pngImg.onabort = ((evt: string | Event) => reject(evt));
+            pngImg.onerror = pngImg.onabort = (() => reject(new Error(`Failed to load ${pngImg.src}`)));
         });
         let jpgPromise: Promise<HTMLImageElement> = new Promise((resolve, reject) => {
             jpgImg.onload = (() => resolve(jpgImg));
-            jpgImg.onerror = jpgImg.onabort = ((evt: string | Event) => reject(evt));
+            jpgImg.onerror = jpgImg.onabort = (() => reject(new Error(`Failed to load ${jpgImg.src}`)));
         });
         pngImg.src = this.mapshotURL("png");
         jpgImg.src = this.mapshotURL("jpg");

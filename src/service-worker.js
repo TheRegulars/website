@@ -76,7 +76,7 @@ registerRoute(
 );
 
 registerRoute(
-    /images\/[^\/]+\.(?:png|gif|jpe?g|svg|webp)$/i,
+    /images\/[^/]+\.(?:png|gif|jpe?g|svg|webp)$/i,
     new CacheFirst({
         cacheName: "images",
         plugins: [

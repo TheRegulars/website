@@ -58,7 +58,7 @@
         ],
         "no-array-constructor": "error",
         "no-bitwise": "error",
-        "no-console": "warn",
+        "no-console": ["warn", {"allow": ["warn", "error"]}],
         "no-empty": "error",
         "no-empty-function": "error",
         "no-new-wrappers": "error",

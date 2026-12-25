@@ -1,21 +1,6 @@
 import { css, html, LitElement } from "lit";
-import { customElement, property, eventOptions } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { MapshotComponent } from "./mapshot";
-
-const supportsPassive = (() => {
-    let hasPassive = false;
-    try {
-        const opts = {
-            get passive() {
-                hasPassive = true;
-                return true;
-            }
-        };
-        (window.addEventListener as any)("testPassive", null, opts);
-        (window.removeEventListener as any)("testPassive", null, opts);
-    } catch {}
-    return hasPassive;
-})();
 
 @customElement("xon-mapshot-tooltip")
 export class MapshotTooltipComponent extends LitElement {
@@ -24,12 +9,6 @@ export class MapshotTooltipComponent extends LitElement {
     private _timeoutId: number | undefined = undefined;
     private _hidden: boolean = true;
     private _focused: boolean = false;
-
-    constructor() {
-        super();
-        // TODO: get rid from bind
-        this.handleLoad = this.handleLoad.bind(this);
-    }
 
     public static get styles() {
         return css`
@@ -140,31 +119,35 @@ export class MapshotTooltipComponent extends LitElement {
         <div><span @mouseenter=${this.handleMouseEnter} @mouseleave=${this.handleMouseLeave}
         @touchstart=${this.handleTouchStart}> ${this.map}</span>${mapshot}</div>`;
     }
+
     private handleLoad = (_evt: Event) => {
         if (this._mapshotCache) {
             this.requestUpdate();
         }
     };
 
-    private handleMouseEnter(_evt: MouseEvent) {
+    private handleMouseEnter = (_evt: MouseEvent) => {
         this._focused = true;
         this.delayedShowMapshot();
     };
 
-    private handleMouseLeave(_evt: MouseEvent) {
+    private handleMouseLeave = (_evt: MouseEvent) => {
         this.hideMapshot();
         this._focused = false;
     };
 
-    @eventOptions(supportsPassive ? {passive: true} : {})
-    private handleTouchStart(_evt: TouchEvent) {
-        if (!this._focused) {
-            return;
-        }
-        if (!this._hidden) {
-            this.hideMapshot();
-        } else {
-            this.showMapshot();
-        }
+    // Lit passes the other properties to addEventListener() as options
+    private handleTouchStart = {
+        handleEvent: (_evt: TouchEvent) => {
+            if (!this._focused) {
+                return;
+            }
+            if (!this._hidden) {
+                this.hideMapshot();
+            } else {
+                this.showMapshot();
+            }
+        },
+        passive: true
     };
 }

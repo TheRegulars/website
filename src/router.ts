@@ -7,23 +7,19 @@ const enum AnimationState {
 
 function waitAnimation(anim: Animation): Promise<"finish" | "cancel"> {
     let done = false;
-    return new Promise<"finish" | "cancel">((resolve, reject) => {
-        try {
-            anim.addEventListener("finish", () => {
-                if (!done) {
-                    done = true;
-                    resolve("finish");
-                }
-            });
-            anim.addEventListener("cancel", () => {
-                if (!done) {
-                    done = true;
-                    resolve("cancel");
-                }
-            });
-        } catch (e) {
-            reject(e);
-        }
+    return new Promise<"finish" | "cancel">((resolve) => {
+        anim.addEventListener("finish", () => {
+            if (!done) {
+                done = true;
+                resolve("finish");
+            }
+        });
+        anim.addEventListener("cancel", () => {
+            if (!done) {
+                done = true;
+                resolve("cancel");
+            }
+        });
     });
 }
 
@@ -66,15 +62,24 @@ class DOMAnimation {
                     return this.insertNew(parent);
                 }).then(() => {
                     this.animationState = AnimationState.Done;
+                }).catch((err) => {
+                    console.error("Failed to animate the page change", err);
+                    this.replaceContent(parent);
                 });
             }
         } else {
-            while (parent.firstChild) {
-                parent.removeChild(parent.firstChild);
-            }
-            parent.appendChild(elem);
-            this.animationState = AnimationState.Done;
+            this.replaceContent(parent);
         }
+    }
+
+    private replaceContent(parent: HTMLElement) {
+        while (parent.firstChild) {
+            parent.removeChild(parent.firstChild);
+        }
+        if (this.insertElement) {
+            parent.appendChild(this.insertElement);
+        }
+        this.animationState = AnimationState.Done;
     }
 
     private animateableNode(elem: Node): boolean {

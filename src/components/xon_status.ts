@@ -353,7 +353,7 @@ export class StatusComponent extends LitElement {
             this.setLoaded(true);
             this.lastLoadedDate = new Date();
         }).catch((err) => {
-            console.log("Failed to load data", err);
+            console.error("Failed to load data", err);
         }).finally(() => {
             this._pendingRequests--;
         });

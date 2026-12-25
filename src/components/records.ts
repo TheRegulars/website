@@ -272,7 +272,7 @@ export class RecordsComponent extends LitElement {
         }).then((data: RecordsApi) => {
             this.recordsReceived(data);
         }).catch((err) => {
-            console.log(err);
+            console.error("Failed to load records", err);
         });
     }
 

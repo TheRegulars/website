@@ -43,12 +43,15 @@ function documentLoad() {
                 window.location.reload();
             });
             if (evt.sw) {
-                messageSW(evt.sw, {type: "SKIP_WAITING"});
+                // the worker never replies, so there is nothing to wait for
+                void messageSW(evt.sw, {type: "SKIP_WAITING"});
             }
         }
 
         wb.addEventListener("waiting", handleWorkerWaiting);
-        wb.register();
+        wb.register().catch((err) => {
+            console.error("Failed to register the service worker", err);
+        });
     }
 }
 
