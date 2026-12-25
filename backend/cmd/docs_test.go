@@ -1,13 +1,10 @@
 package main
 
 import (
-	"archive/zip"
 	"encoding/json/v2"
 	gomaps "maps" // maps is a handler
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -174,36 +171,7 @@ func withoutField(t *testing.T, value any, name string) object {
 }
 
 func TestSpecMatchesHandlers(t *testing.T) {
-	dir := t.TempDir()
-	file, err := os.Create(filepath.Join(dir, "maps.pk3"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	pk3 := zip.NewWriter(file)
-	if _, err := pk3.Create("maps/dance.bsp"); err != nil {
-		t.Fatal(err)
-	}
-	if err := pk3.Close(); err != nil {
-		t.Fatal(err)
-	}
-	file.Close()
-	db := filepath.Join(dir, "server.db")
-	content := "8192\n\\dance/captimerecord/time\\12.5\\dance/captimerecord/netname\\%5e1player\n"
-	if err := os.WriteFile(db, []byte(content), 0o644); err != nil {
-		t.Fatal(err)
-	}
-
-	oldConfig, oldMaps := config.Load(), mapsState
-	t.Cleanup(func() {
-		config.Store(oldConfig)
-		mapsState = oldMaps
-	})
-	config.Store(&Config{
-		Servers: map[string]rcon.ServerConfig{"test": {}},
-		GameDB:  []string{db},
-		GameDIR: []string{dir},
-	})
-	mapsState = &MapsState{gameDirs: func() []string { return getConfig().GameDIR }}
+	useTestData(t, "dance")
 
 	spec := loadSpec(t)
 	etag := regexp.MustCompile(`^"[0-9a-f]{32}"$`)
@@ -213,7 +181,7 @@ func TestSpecMatchesHandlers(t *testing.T) {
 	}{
 		{"/servers", `{"servers":["test"]}`, `{"servers":[1]}`, false},
 		{"/maps", `["dance"]`, `[1]`, true},
-		{"/records", `{"dance":{"name":"^1player","val":12.5}}`, `{"dance":{"name":"^1player"}}`, true},
+		{"/records", `{"dance":{"name":"^1player","val":10}}`, `{"dance":{"name":"^1player"}}`, true},
 	} {
 		w := get(t, tc.path)
 		if w.Code != http.StatusOK || w.Body.String() != tc.body {

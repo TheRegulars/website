@@ -142,7 +142,8 @@ func records(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data, err := json.Marshal(recs)
+	// the ETag is a hash of the data, so the order of the maps must not change
+	data, err := json.Marshal(recs, json.Deterministic(true))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
