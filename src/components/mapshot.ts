@@ -68,8 +68,12 @@ export class MapshotComponent extends LitElement {
         return `${MapshotComponent.mapshotApi}${this.map}.${ext}`;
     }
 
-    private imageLoaded(img: HTMLImageElement, missing: boolean) {
-        img.alt = this.map;
+    private imageLoaded(map: string, img: HTMLImageElement, missing: boolean) {
+        if (map !== this.map) {
+            // the map was changed while this image was loading
+            return;
+        }
+        img.alt = map;
         this.imgDOM = img;
         this.loaded = true;
         const event = new CustomEvent("load", {
@@ -84,7 +88,11 @@ export class MapshotComponent extends LitElement {
     }
 
     private loadImage() {
+        const map = this.map;
         MapshotComponent.detectWebp((val) => {
+            if (map !== this.map) {
+                return;
+            }
             if (val) {
                 this.loadWebpImage();
             } else {
@@ -94,7 +102,8 @@ export class MapshotComponent extends LitElement {
     }
 
     private loadOldImage() {
-        if (!this.map) {
+        const map = this.map;
+        if (!map) {
             return;
         }
         let pngImg = new Image();
@@ -114,28 +123,29 @@ export class MapshotComponent extends LitElement {
         pngPromise.then((img) => {
             // cancel jpg loading
             jpgImg.src = "";
-            this.imageLoaded(img, false);
+            this.imageLoaded(map, img, false);
             jpgPromise.catch(() => void 0); // ignore jpg
         }).catch(() => {
             jpgPromise.then((img) => {
-                this.imageLoaded(img, false);
+                this.imageLoaded(map, img, false);
             }).catch(() => {
-                this.imageLoaded(missingImg, true);
+                this.imageLoaded(map, missingImg, true);
             });
         });
     }
 
     private loadWebpImage() {
-        if (!this.map) {
+        const map = this.map;
+        if (!map) {
             return;
         }
         let webpImg = new Image();
         let missingImg = new Image();
         webpImg.onload = () => {
-            this.imageLoaded(webpImg, false);
+            this.imageLoaded(map, webpImg, false);
         };
         webpImg.onerror = () => {
-            this.imageLoaded(missingImg, true);
+            this.imageLoaded(map, missingImg, true);
         };
         webpImg.src = this.mapshotURL("webp");
         missingImg.src = MapshotComponent.missingMapshot;
