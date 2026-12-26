@@ -88,16 +88,21 @@ export class StatusComponent extends LitElement {
         }
 
         code.server {
+            -webkit-user-select: all;
             user-select: all;
             font-family: var(--font-mono);
             font-size: 0.89em;
         }
 
         .mapinfo {
+            -webkit-user-select: none;
             user-select: none;
+            /* a long map name is cut off instead of widening the card */
+            min-width: 0;
         }
 
         span.map-name {
+            -webkit-user-select: all;
             user-select: all;
         }
 

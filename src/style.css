@@ -8,7 +8,7 @@
     /* --color-primary with 25% opacity */
     --color-focus-ring: rgba(55, 90, 127, 0.25);
     --link-nonactive-color: var(--color-accent);
-    --link-hover-color: var(--color-accent-dark);
+    --link-hover-color: var(--color-accent-light);
     --font-game: Xolonium, sans-serif;
     --font-mono: 'PT Mono', monospace;
 }
@@ -56,7 +56,7 @@ nav > a {
     margin: 0;
     outline: none;
     color: rgba(255, 255, 255, .6);
-    border: 1px solid #374a7f;
+    border: 1px solid var(--color-primary);
     padding: .375em .75em;
     border-radius: .5rem;
     user-select: none;

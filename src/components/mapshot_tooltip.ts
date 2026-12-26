@@ -34,6 +34,7 @@ export class MapshotTooltipComponent extends LitElement {
                 text-overflow: ellipsis;
             }
             xon-mapshot {
+                -webkit-user-select: none;
                 user-select: none;
                 position: absolute;
                 width: 100%;
