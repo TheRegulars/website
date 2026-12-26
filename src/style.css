@@ -1,6 +1,16 @@
 :root {
-    --link-nonactive-color: #00bc8c;
-    --link-hover-color: #007053;
+    --color-text: #fff;
+    --color-primary: #375a7f;
+    --color-accent: #00bc8c;
+    --color-accent-dark: #007053;
+    --color-accent-light: #00efb2;
+    --color-row-hover: rgba(255, 255, 255, 0.1);
+    /* --color-primary with 25% opacity */
+    --color-focus-ring: rgba(55, 90, 127, 0.25);
+    --link-nonactive-color: var(--color-accent);
+    --link-hover-color: var(--color-accent-dark);
+    --font-game: Xolonium, sans-serif;
+    --font-mono: 'PT Mono', monospace;
 }
 
 html, body {
@@ -12,7 +22,7 @@ body {
     text-rendering: optimizeLegibility!important;
     background-color: rgb(36, 37, 38);
     background-attachment: fixed;
-    color: #fff;
+    color: var(--color-text);
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -38,7 +48,7 @@ nav {
     margin-top: 10px;
     margin-bottom: 5px;
     text-align: center;
-    font-family: Xolonium, Helvetica, sans-serif;
+    font-family: var(--font-game);
     user-select: none;
 }
 
@@ -63,20 +73,20 @@ nav > a {
 }
 
 nav > a:hover {
-    color: #fff;
-    background-color: #375a7f;
+    color: var(--color-text);
+    background-color: var(--color-primary);
     text-decoration: none;
 }
 
 nav > a:focus {
-    color: #fff;
+    color: var(--color-text);
     box-shadow: 0 0 0.35rem rgba(85, 115, 146, 0.7);
     text-decoration: none;
 }
 
 nav > a.active {
-    color: #fff;
-    background-color: #375a7f;
+    color: var(--color-text);
+    background-color: var(--color-primary);
     border-color: transparent;
 }
 
@@ -130,7 +140,7 @@ abbr {
 }
 
 .irc-server, .irc-room {
-    font-family: 'PT Mono', monospace;
+    font-family: var(--font-mono);
     color: #eee;
 }
 
@@ -180,7 +190,7 @@ ul.demo-list {
 }
 
 .title-404 {
-    font-family: Xolonium, Helvetica, sans-serif;
+    font-family: var(--font-game);
     font-size: clamp(1.15rem, 5.05vw, 2.65rem);
     text-align: center;
     background-image: linear-gradient(to bottom, #800000, #ecb711);
@@ -199,7 +209,7 @@ ul.demo-list {
     margin-right: auto;
     display: block;
     text-align: center;
-    font-family: "Xolonium", Helvetica, sans-serif;
+    font-family: var(--font-game);
     background-image: linear-gradient(to top, #800000, #ecb711);
     background-size: 200% 200%;
     background-clip: text;
@@ -325,7 +335,7 @@ p.error-404-descr {
 .spinner-text {
     margin: 0 auto;
     text-align: center;
-    font-family: Xolonium, Helvetica, sans-serif;
+    font-family: var(--font-game);
     font-size: clamp(1.1rem, 3.1vmin, 2.4rem);
     padding-top: 15px;
 }
@@ -368,7 +378,7 @@ details {
 details summary::-webkit-details-marker { display:none; }
 
 details > summary {
-    color: #fff;
+    color: var(--color-text);
     cursor: pointer;
     user-select: none;
     display: block;
@@ -388,7 +398,7 @@ details > summary::before {
     content: '';
     border-width: 0.4em;
     border-style: solid;
-    border-color: transparent transparent transparent #fff;
+    border-color: transparent transparent transparent var(--color-text);
     position: absolute;
     top: 0.5em;
     left: 0.2em;

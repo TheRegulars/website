@@ -66,7 +66,7 @@ export class RecordsComponent extends LitElement {
                 width: 50%;
             }
             table {
-                font-family: Xolonium, sans-serif;
+                font-family: var(--font-game);
                 text-align: left;
                 margin: 1.2rem 0;
                 border-collapse: collapse;
@@ -82,7 +82,7 @@ export class RecordsComponent extends LitElement {
                 padding-bottom: 12px;
             }
             tbody tr:hover {
-                background-color: rgba(255, 255, 255, 0.1);
+                background-color: var(--color-row-hover);
             }
             tbody td {
                 font-size: 0.92em;
@@ -115,8 +115,8 @@ export class RecordsComponent extends LitElement {
                 cursor: pointer;
                 display: block;
                 position: relative;
-                color: #fff;
-                background-color: #00bc8c;
+                color: var(--color-text);
+                background-color: var(--color-accent);
                 border: 0 solid transparent;
                 line-height: 1.25;
                 margin-left: 0;
@@ -134,28 +134,28 @@ export class RecordsComponent extends LitElement {
             }
             @media (hover: hover) {
                 .pagination button:hover {
-                    background-color: #00efb2;
+                    background-color: var(--color-accent-light);
                 }
 
                 .pagination button:focus {
-                    box-shadow: 0 0 0 0.2rem rgba(55, 90, 127, 0.25);
+                    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
                     outline: 0;
                 }
             }
             @media (hover: none) {
                 .pagination button:active {
-                    background-color: #00efb2;
-                    box-shadow: 0 0 0 0.2rem rgba(55, 90, 127, 0.25);
+                    background-color: var(--color-accent-light);
+                    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
                     outline: 0;
                 }
             }
             .pagination .active button {
-                background-color: #00efb2;
+                background-color: var(--color-accent-light);
             }
             .pagination .disabled button {
                 pointer-events: none;
                 cursor: auto;
-                background-color: #007053;
+                background-color: var(--color-accent-dark);
                 border-color: transparent;
             }
             @media screen and (max-width: 550px) {

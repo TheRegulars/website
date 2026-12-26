@@ -69,18 +69,18 @@ export class StatusComponent extends LitElement {
     public static get styles() {
         return css`
         :host {
-            font-family: Xolonium, sans-serif;
+            font-family: var(--font-game);
             display: block;
             margin-bottom: 2em;
         }
         a {
             text-decoration: none;
-            color: #00bc8c;
+            color: var(--link-nonactive-color);
             background-color: transparent;
         }
 
         a:hover {
-            color: #007053;
+            color: var(--link-hover-color);
             text-decoration: underline;
         }
         h1 {
@@ -89,7 +89,7 @@ export class StatusComponent extends LitElement {
 
         code.server {
             user-select: all;
-            font-family: "PT Mono", monospace;
+            font-family: var(--font-mono);
             font-size: 0.89em;
         }
 
@@ -212,7 +212,7 @@ export class StatusComponent extends LitElement {
             width: 18%;
         }
 		.players tbody > tr:hover {
-			background-color: rgba(255, 255, 255, 0.1);
+			background-color: var(--color-row-hover);
 		}
         @media screen and (max-width: 550px) {
             .col-pl {
