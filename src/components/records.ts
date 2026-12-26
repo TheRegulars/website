@@ -96,8 +96,6 @@ export class RecordsComponent extends LitElement {
             td.col-nick {
                 overflow: hidden;
                 text-overflow: ellipsis;
-            }
-            td.col-nick {
                 padding-left: 15px;
             }
             td.col-record {
@@ -119,7 +117,6 @@ export class RecordsComponent extends LitElement {
                 background-color: var(--color-accent);
                 border: 0 solid transparent;
                 line-height: 1.25;
-                margin-left: 0;
                 padding: 0.5rem 0.75rem;
                 font-size: 0.76em;
                 margin: 0;

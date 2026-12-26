@@ -105,20 +105,14 @@ export class StatusComponent extends LitElement {
             color: green;
         }
 
-        .metric-fine {
+        .metric-fine, .spectator {
             color: yellow;
         }
 
-        .metric-bad {
+        .metric-bad, .bot {
             color: red;
-        }
-        .spectator {
-            color: yellow;
         }
 
-        .bot {
-            color: red;
-        }
         div.server-info {
             display: flex;
             flex-direction: row;
@@ -141,21 +135,16 @@ export class StatusComponent extends LitElement {
         }
         table.players {
             margin-top: 1.3em;
-			border-spacing: 0;
+            border-spacing: 0;
             border-collapse: separate;
             width: 100%;
         }
-        div.mapinfo {
+        div.mapinfo, div.mapinfo > div {
             margin-left: auto;
             margin-right: auto;
         }
         div.mapinfo > div {
-            margin-left: auto;
-            margin-right: auto;
             text-align: center;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
             padding: 0.15rem 0;
         }
         xon-mapshot {
@@ -172,16 +161,15 @@ export class StatusComponent extends LitElement {
             visibility: hidden;
         }
 
-        td.col-player > xon-text, td.col-score > span.spectator {
-            position: absolute;
-            left: 0;
-            right: 0;
-            white-space: nowrap;
+        div.mapinfo > div, td.col-player > xon-text, td.col-score > span.spectator {
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        td.col-player > xon-text, td.col-score > span.spectator {
             line-height: 1em;
         }
-        td.col-score > span.frags {
+        td.col-player > xon-text, td.col-score > span {
             position: absolute;
             left: 0;
             right: 0;
@@ -195,7 +183,7 @@ export class StatusComponent extends LitElement {
         }
         .col-slot, .col-ping {
             text-align: right;
-			      padding-right: 10px;
+            padding-right: 10px;
         }
         .col-ping {
             width: 8%;
@@ -205,21 +193,18 @@ export class StatusComponent extends LitElement {
         }
         .col-time {
             width: 15%;
-			padding-right: 2px;
-			padding-left: 2px;
+            padding-right: 2px;
+            padding-left: 2px;
         }
         .col-score {
             width: 18%;
         }
-		.players tbody > tr:hover {
-			background-color: var(--color-row-hover);
-		}
+        .players tbody > tr:hover {
+            background-color: var(--color-row-hover);
+        }
         @media screen and (max-width: 550px) {
             .col-pl {
-                visibility: collapse;
                 display: none;
-                width: 0;
-                height: 0;
             }
             :host {
                 font-size: 0.9em;
@@ -232,10 +217,7 @@ export class StatusComponent extends LitElement {
             }
 
             .col-time {
-                visibility: collapse;
                 display: none;
-                width: 0;
-                height: 0;
             }
         }
         @media screen and (max-width: 340px) {
@@ -243,10 +225,7 @@ export class StatusComponent extends LitElement {
                 font-size: 0.72em;
             }
             .col-slot {
-                visibility: collapse;
                 display: none;
-                width: 0;
-                height: 0;
             }
         }
         `;

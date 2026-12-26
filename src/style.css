@@ -189,14 +189,23 @@ ul.demo-list {
     content: "\f6e2";
 }
 
+.title-404, .logo-404, .logo-404 > span.fa-ghost {
+    background-image: linear-gradient(var(--gradient-direction, to top), #800000, #ecb711);
+    background-size: 200% 200%;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo-404, .logo-404 > span.fa-ghost, .game-over {
+    filter: drop-shadow(2px 6px 0px rgba(0, 0, 0, 0.3));
+}
+
 .title-404 {
+    --gradient-direction: to bottom;
     font-family: var(--font-game);
     font-size: clamp(1.15rem, 5.05vw, 2.65rem);
     text-align: center;
-    background-image: linear-gradient(to bottom, #800000, #ecb711);
     background-size: 100%;
-    background-clip: text;
-    color: transparent;
     margin-top: 0;
     margin-bottom: 5px;
 }
@@ -205,45 +214,29 @@ ul.demo-list {
     font-size: clamp(3.1rem, 18.5vw, 11rem);
     letter-spacing: 0.1em;
     white-space: nowrap;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 50px auto 0;
     display: block;
     text-align: center;
     font-family: var(--font-game);
-    background-image: linear-gradient(to top, #800000, #ecb711);
-    background-size: 200% 200%;
-    background-clip: text;
-    color: transparent;
     animation: error-colors 3.5s infinite linear;
-    filter: drop-shadow(2px 6px 0px rgba(0, 0, 0, 0.3));
     user-select: none;
-    margin-top: 50px;
 }
 
 .logo-404 > span.fa-ghost {
     display: inline-block;
-    background-image: linear-gradient(to top, #800000, #ecb711);
-    background-size: 200% 200%;
-    background-clip: text;
-    color: transparent;
     animation: spooky 2s alternate infinite linear, error-colors 3.5s infinite linear;
-    filter: drop-shadow(2px 6px 0px rgba(0, 0, 0, 0.3));
 }
 
 .game-over {
     width: min(90%, 620px);
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 10px;
+    margin: 10px auto 0;
     user-select: none;
-    filter: drop-shadow(2px 6px 0px rgba(0, 0, 0, 0.3));
 }
 
 p.error-404-descr {
     max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
 }
 
 @keyframes spooky {
@@ -257,9 +250,8 @@ p.error-404-descr {
 }
 
 @keyframes error-colors {
-    0% { background-position: 0% 0%; }
+    0%, 100% { background-position: 0% 0%; }
     50% { background-position: 0% 100%; }
-    100% { background-position: 0% 0%; }
 }
 
 @media screen and (max-width: 840px) {
@@ -303,12 +295,12 @@ p.error-404-descr {
 }
 
 .spinner-small {
-    animation: loading-counter-rotation 2.5s infinite linear;
+    animation: loading-rotation 2.5s infinite linear reverse;
     transform-origin: 100.136px 225.345px;
 }
 
 .spinner-small-shadow {
-    animation: loading-counter-rotation 2.5s infinite linear;
+    animation: loading-rotation 2.5s infinite linear reverse;
     transform-origin: 110.136px 235.345px;
 }
 
@@ -323,12 +315,12 @@ p.error-404-descr {
 }
 
 .spinner-large {
-    animation: loading-counter-rotation 5s infinite linear;
+    animation: loading-rotation 5s infinite linear reverse;
     transform-origin: 461.37px 173.694px;
 }
 
 .spinner-large-shadow {
-    animation: loading-counter-rotation 5s infinite linear;
+    animation: loading-rotation 5s infinite linear reverse;
     transform-origin: 471.37px 183.694px;
 }
 
@@ -343,11 +335,6 @@ p.error-404-descr {
 @keyframes loading-rotation {
     from {transform: rotate(0deg);}
     to {transform: rotate(360deg);}
-}
-
-@keyframes loading-counter-rotation {
-    from {transform: rotate(360deg);}
-    to {transform: rotate(0deg);}
 }
 
 header {
@@ -446,9 +433,7 @@ details[open] > summary:before {
 
 
 @media (prefers-reduced-motion: reduce) {
-    .spinner-small, .spinner-small-shadow,
-    .spinner-medium, .spinner-medium-shadow,
-    .spinner-large, .spinner-large-shadow {
+    .loading-spinner path {
         animation-name: none;
     }
     header, footer {
